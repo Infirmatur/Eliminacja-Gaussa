@@ -4,19 +4,29 @@
  * Zwraca 1 - błąd dzielenia przez 0 (element na diagonali = 0)
  * Zwraca 2 - błąd nieprawidłowych rozmiarów macierzy
  */
-int  backsubst(Matrix *x, Matrix *mat, Matrix *b) {
-				/**
-				 * Tutaj należy umieścić właściwą implemntację.
-				 */
+int  backsubst(Matrix *x, Matrix *mat, Matrix *b) 
+{
+	if(mat->r != mat->c) return 2;
+	if(mat->r != x->r)return 2;
+	if(mat->r != b->r)return 2;
 
-				/* To ponizej jest przepisaniem b do x. Nalezy to poprawic! */
 
-				int i;
-				for (i =0; i < x->r; i++) {
-								x->data[i][0] = b->data[i][0];
-				}
+	int r = mat->r;
+	int c = mat->c;
 
-				return 0;
+	for (int i = r - 1; i >= 0; i--)
+	{
+	 	double suma = b->data[i][0];
+		for( int j = c-1; j>i; j--)
+		{
+			suma-=mat->data[i][j]*x->data[j][0];
+		}
+		if(mat->data[i][i]!=0)
+			x->data[i][0]=suma/mat->data[i][i];
+		else return 1;
+	}
+
+return 0;
 }
 
 
