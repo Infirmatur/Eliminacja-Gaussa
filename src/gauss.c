@@ -16,7 +16,7 @@ int eliminate(Matrix *mat, Matrix *b){
 				return 1;
 			}
 			k = (double)(mat->data[i][j]/mat->data[j][j]); //dziele przez niezerowy element powyzej
-			for (int n = j; n <= c ; n++) { //iteracja po danych z wiersza
+			for (int n = j; n < c ; n++) { //iteracja po danych z wiersza
 				mat->data[i][n] -= k*(mat->data[j][n]);
 			}
 			b->data[i][0] -= k*(b->data[j][0]);
