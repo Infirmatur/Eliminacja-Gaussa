@@ -22,7 +22,7 @@ int eliminate(Matrix *mat, Matrix *b){
 			return 1;
 		}
 		if (l != j) { //zamienia miejscami wiersz aktualny i ten z elementem glownym
-			int tmp;
+			double tmp;
 			for (int z = j; z < c; z++) {
 				tmp = mat->data[j][z];
 				mat->data[j][z] = mat->data[l][z];
