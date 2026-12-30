@@ -1,6 +1,5 @@
 #include "gauss.h"
 #include <math.h>
-
 /**
  * Zwraca 0 - elimnacja zakonczona sukcesem
  * Zwraca 1 - macierz osobliwa - dzielenie przez 0
@@ -24,7 +23,6 @@ int eliminate(Matrix *mat, Matrix *b){
 		double *tmp = mat->data[j];
 		mat->data[j] = mat->data[max];
 		mat->data[max] = tmp;
-
 		tmp = b->data[j];
 		b->data[j] = b->data[max];
 		b->data[max] = tmp;
